@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#050B1F">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🤖 AI DROK" android:textSize="32sp" android:textStyle="bold" android:textColor="#4DA3FF" android:gravity="center"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CALL ASSISTANT • Raja babu kumar" android:textColor="#8FA8D8" android:gravity="center" android:layout_marginBottom="12dp"/>
+    <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:background="#0A1A44" android:padding="12dp"/>
+    <Switch android:id="@+id/swAuto" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Auto Answer" android:textColor="#FFFFFF" android:padding="12dp"/>
+    <TextView android:id="@+id/tvStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#CFE0FF" android:background="#0A1A44" android:padding="12dp" android:layout_marginBottom="8dp"/>
+    <Button android:id="@+id/btnRole" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Default Phone App सेट करें" android:textColor="#FFF" android:background="#7A3B00"/>
+    <Button android:id="@+id/btnTrusted" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Trusted Contacts" android:textColor="#FFF" android:background="#0D2B6B" android:layout_marginTop="6dp"/>
+    <Button android:id="@+id/btnDelivery" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delivery Address" android:textColor="#FFF" android:background="#0D2B6B" android:layout_marginTop="6dp"/>
+    <Button android:id="@+id/btnGemini" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Gemini AI Settings" android:textColor="#FFF" android:background="#0D2B6B" android:layout_marginTop="6dp"/>
+    <Button android:id="@+id/btnAuto" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Auto Call Settings" android:textColor="#FFF" android:background="#0D2B6B" android:layout_marginTop="6dp"/>
+    <Button android:id="@+id/btnAi" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="🤖 AI Auto Call" android:textColor="#FFF" android:background="#1559D6" android:layout_marginTop="16dp"/>
+    <Button android:id="@+id/btnHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="📋 Call History &amp; Reports" android:textColor="#FFF" android:background="#1559D6" android:layout_marginTop="6dp"/>
+</LinearLayout></ScrollView>
