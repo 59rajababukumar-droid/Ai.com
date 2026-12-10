@@ -5,7 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.telecom.*
 
-object Calls { var current: Call? = null; var ai = false; var listener: (() -> Unit)? = null; fun notify() { listener?.invoke() } }
+object Calls { var current: Call? = null; var ai = false; var listener: (() -> Unit)? = null; fun fire() { listener?.invoke() } }
 
 @Suppress("DEPRECATION")
 class CallService : InCallService() {
@@ -19,7 +19,7 @@ class CallService : InCallService() {
                 if (s != Call.STATE_RINGING) getSystemService(NotificationManager::class.java).cancel(1)
                 if (s == Call.STATE_ACTIVE && Calls.ai) setAudioRoute(CallAudioState.ROUTE_SPEAKER)
                 if (s == Call.STATE_DISCONNECTED) { if (Calls.ai) { Calls.ai = false; Brain.stop() }; if (Calls.current == c) Calls.current = null }
-                Calls.notify()
+                Calls.fire()
             }
         })
         if (call.state == Call.STATE_RINGING) {
@@ -32,10 +32,10 @@ class CallService : InCallService() {
                 }
             }, ring)
         } else startActivity(Intent(this, InCallActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        Calls.notify()
+        Calls.fire()
     }
 
-    override fun onCallRemoved(call: Call) { if (Calls.current == call) Calls.current = null; Calls.notify() }
+    override fun onCallRemoved(call: Call) { if (Calls.current == call) Calls.current = null; Calls.fire() }
 
     private fun shouldAnswer(n: String?): Boolean {
         if (!Store.b("auto_on", true)) return false
