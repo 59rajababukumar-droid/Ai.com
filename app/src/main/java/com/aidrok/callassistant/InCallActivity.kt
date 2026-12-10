@@ -9,9 +9,9 @@ class InCallActivity : Activity() {
     override fun onCreate(s: Bundle?) {
         super.onCreate(s); setShowWhenLocked(true); setTurnScreenOn(true)
         val ll = screen("📞 कॉल")
-        info = ll.tv("", 20, "#FFFFFF"); ll.addView(info)
-        ans = ll.btn("✅ उठाएँ") { Calls.current?.answer(0) }; ll.addView(ans)
-        end = ll.btn("❌ काटें") { Calls.current?.let { if (it.state == Call.STATE_RINGING) it.reject(false, null) else it.disconnect() } }; ll.addView(end)
+        info = tv("", 20, "#FFFFFF"); ll.addView(info)
+        ans = btn("✅ उठाएँ") { Calls.current?.answer(0) }; ll.addView(ans)
+        end = btn("❌ काटें") { Calls.current?.let { if (it.state == Call.STATE_RINGING) it.reject(false, null) else it.disconnect() } }; ll.addView(end)
     }
     override fun onResume() { super.onResume(); Calls.listener = { refresh() }; refresh() }
     override fun onPause() { super.onPause(); Calls.listener = null }
